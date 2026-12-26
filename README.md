@@ -1,6 +1,7 @@
 Twiggy Geine
 DIA AI Open – Round 2 | AI Engineer (Build)
 Project Overview
+**Deployment link**  https://lively-sorbet-66c333.netlify.app/
 
 Twiggy Commerce is an AI-powered food ordering API that enables users to discover restaurants, explore menus, receive personalized food recommendations, and place orders through an intelligent conversational agent.
 
