@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy Genie: menus in six cities</title>
+<meta name="description" content="Browse 120 restaurants and 3,000 dishes across six Indian cities by diet, allergen, spice and price.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f6b81c'/><circle cx='16' cy='16' r='9' fill='%23b3261e'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Twiggy Genie</h1>
+  <p>Pick a city, say what you don't eat, and open a menu.</p>
+  <div id="cities" class="cities" role="group" aria-label="City"></div>
+</header>
+<main>
+  <button id="toggle" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+  <form id="filters" aria-label="Filter dishes">
+    <label>Search<input type="search" name="q" placeholder="Dish or restaurant" autocomplete="off"></label>
+    <fieldset>
+      <legend>Diet</legend>
+      <label class="check"><input type="radio" name="diet" value="any" checked>Anything</label>
+      <label class="check"><input type="radio" name="diet" value="veg">Vegetarian</label>
+      <label class="check"><input type="radio" name="diet" value="egg">Vegetarian and egg</label>
+      <label class="check"><input type="radio" name="diet" value="jain">Jain-friendly</label>
+    </fieldset>
+    <fieldset id="allergens"><legend>Leave out</legend></fieldset>
+    <label>Cuisine<select name="cuisine"><option value="">All cuisines</option></select></label>
+    <label><span>Spice up to <output id="spiceOut">5</output> of 5</span><input type="range" name="spice" min="0" max="5" value="5"></label>
+    <label><span>Price up to <output id="priceOut">₹710</output></span><input type="range" name="price" min="90" max="710" step="10" value="710"></label>
+    <label class="check"><input type="checkbox" name="open">Only restaurants taking orders</label>
+    <button type="reset">Clear filters</button>
+  </form>
+  <section aria-label="Restaurants">
+    <p id="count" aria-live="polite">Loading menus…</p>
+    <div id="results"></div>
+  </section>
+</main>
+<footer>Allergens are shown as listed in the dataset. “None listed” does not mean a dish is allergen-free, so check with the restaurant. This page is for browsing only; it does not take orders.</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

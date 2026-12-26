@@ -1,0 +1,50 @@
+:root { --turmeric:#f6b81c; --ink:#35122b; --chilli:#b3261e; --leaf:#1c6b3c; --paper:#fff8e4; --line:#dcc78f; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 1.0625rem/1.5 Mukta,sans-serif; }
+button,input,select { font:inherit; color:inherit; }
+:focus-visible { outline:3px solid var(--chilli); outline-offset:2px; }
+header { background:var(--turmeric); padding:clamp(1.5rem,5vw,4rem) clamp(1rem,5vw,4rem) 0; }
+h1 { font:400 clamp(3.2rem,12vw,9rem)/.9 "Rozha One",serif; margin:0; color:var(--chilli); }
+header p { font-size:1.25rem; margin:1rem 0 1.75rem; }
+.cities { display:flex; flex-wrap:wrap; gap:.25rem; }
+.cities button { border:0; background:transparent; padding:.6rem 1.1rem; font-weight:700; cursor:pointer; min-height:44px; }
+.cities button:hover { background:#ffd35c; }
+.cities button[aria-pressed=true] { background:var(--paper); }
+main { display:grid; grid-template-columns:16rem minmax(0,1fr); gap:clamp(1.5rem,5vw,4rem); padding:2rem clamp(1rem,5vw,4rem) 4rem; align-items:start; }
+form { display:grid; gap:1.25rem; }
+form>label { display:grid; gap:.3rem; font-weight:600; }
+form>label.check, .check { display:flex; align-items:center; gap:.6rem; font-weight:400; min-height:2rem; cursor:pointer; }
+fieldset { border:0; padding:0; margin:0; min-width:0; }
+legend { font-weight:600; padding:0; }
+input[type=search],select { width:100%; padding:.55rem .7rem; border:1.5px solid var(--ink); background:#fff; border-radius:0; }
+input[type=range] { width:100%; min-height:2rem; }
+input { accent-color:var(--chilli); }
+.check input { width:1.15rem; height:1.15rem; flex:none; margin:0; }
+form button, .empty button, #toggle { background:var(--ink); color:var(--paper); border:0; padding:.7rem 1rem; font-weight:600; cursor:pointer; }
+form button:hover, .empty button:hover, #toggle:hover { background:var(--chilli); }
+#count { margin:0 0 .75rem; font-weight:600; }
+details { border-top:1.5px solid var(--ink); }
+details:last-child { border-bottom:1.5px solid var(--ink); }
+summary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 1rem; padding:1rem .5rem; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary:hover, details[open] summary { background:#ffeab0; }
+summary h2 { font:400 1.7rem/1.15 "Rozha One",serif; margin:0; }
+.meta { grid-column:1; }
+.side { grid-column:2; grid-row:1/3; text-align:right; }
+.closed { color:var(--chilli); font-weight:700; }
+ul { list-style:none; margin:0; padding:0 .5rem 1rem; }
+li { display:grid; grid-template-columns:1.1rem minmax(0,1fr) auto; gap:0 .75rem; padding:.7rem 0; border-top:1px solid var(--line); }
+li:first-child { border:0; }
+.mark { width:1.1rem; height:1.1rem; border:2px solid; display:grid; place-items:center; margin-top:.25rem; }
+.mark::after { content:""; width:.45rem; height:.45rem; border-radius:50%; background:currentColor; }
+.veg { color:var(--leaf); } .nonveg { color:var(--chilli); } .egg { color:#8a5a00; }
+.dish { font-weight:700; } .price { font-weight:700; font-variant-numeric:tabular-nums; }
+.facts { grid-column:2/4; font-size:.97rem; }
+.empty { padding:2.5rem 0; border-top:1.5px solid var(--ink); }
+footer { background:var(--ink); color:var(--paper); padding:1.5rem clamp(1rem,5vw,4rem); }
+#toggle { display:none; }
+@media (max-width:760px) {
+  main { grid-template-columns:minmax(0,1fr); }
+  #toggle { display:block; }
+  form:not(.open) { display:none; }
+}

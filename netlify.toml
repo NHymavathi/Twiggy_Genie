@@ -1,0 +1,7 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Publishes the static menu browser in site/. The original `npm run build`
+# (tsc) needs the apps/ source folders, which are not in this repository yet.
+[build]
+  command = "node build-site.mjs"
+  publish = "dist"
