@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+apps/web/public/
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
